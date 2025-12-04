@@ -1,0 +1,86 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { Button } from "@/components/ui/button"
+
+
+// Direct imports of the shadcn/ui React components
+import {Card, CardHeader, CardTitle, CardDescription, CardContent} from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
+
+// Data for the first card
+const primaryProduct = {
+    name: "GNU Nix Go",
+    desc: "Nix Flake para Desarrollar y Desplegar aplicaciones escritas en Go",
+    price: "Licenciado bajo AGPL",
+    url: "https://flakehub.com/flake/Open-Andes/gnu-nix-go",
+    image: "/open-andes-series.png",
+};
+
+// Data for the second card
+const secondaryProduct = {
+    name: "HTTP Application Service",
+    desc: "Servidor HTTP empaquetado como Nix Flake listo para despliegue productivo",
+    price: "Licenciado bajo AGPL",
+    url: "https://flakehub.com/flake/Open-Andes/http-application-service",
+};
+
+const imageBackground = {
+    link: "/open-andes-series.png",
+};
+---
+
+<BaseLayout
+        title="South Labs Chile"
+        description="Soluciones en Tecnologias y Seguridad de la Informacion para la micro empresa"
+>
+
+
+
+    <section class="container px-4 mx-auto grid place-items-center text-center gap-10 pt-16 pb-12 md:py-24 **relative z-10**">        <div class="flex max-w-[980px] flex-col items-center gap-4">
+            <h1 class="text-4xl font-extrabold leading-tight tracking-tighter md:text-5xl lg:text-6xl">
+                South Labs
+            </h1>
+
+            <p class="max-w-[700px] text-lg text-muted-foreground">
+                Servicios en Tecnologías de la Información y Seguridad para la Información
+            </p>
+        </div>
+
+        <div class="flex justify-center w-full max-w-4xl gap-6">
+
+            <div class="block w-1/2 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <Card client:visible>
+                    <CardHeader>
+                        <CardTitle class="text-xl">{primaryProduct.name}</CardTitle>
+                        <CardDescription class="text-lg text-primary">{primaryProduct.price}</CardDescription>
+                    </CardHeader>
+                    <CardContent class="grid gap-4">
+                        <p class="text-sm text-muted-foreground">{primaryProduct.desc}</p>
+                        <br>
+                        <a href={primaryProduct.url} target="_blank">
+                            <Button variant="outline">Go to Flakehub</Button>
+                        </a>
+                    </CardContent>
+                </Card>
+
+            </div>
+
+            <div class="block w-1/2 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <Card client:visible>
+                    <CardHeader>
+                        <CardTitle class="text-xl">{secondaryProduct.name}</CardTitle>
+                        <CardDescription class="text-lg text-primary">{secondaryProduct.price}</CardDescription>
+                    </CardHeader>
+                    <CardContent class="grid gap-4">
+                        <p class="text-sm text-muted-foreground">{secondaryProduct.desc}</p>
+                        <br>
+                        <a href={secondaryProduct.url} target="_blank">
+                            <Button variant="outline">Go to Flakehub</Button>
+                        </a>
+                    </CardContent>
+                </Card>
+            </div>
+
+        </div>
+    </section>
+</BaseLayout>
